@@ -1,20 +1,21 @@
-# Last updated: 12/27/2025, 6:58:33 PM
-class Solution(object):
-    def lengthOfLongestSubstring(self, s):
-        n = len(s)
-        max_len = 0
-        for i in range(n):
-            seen = set()
-            curr_len = 0
-            for j in range(i, n):
-                if s[j] in seen:   
-                    break
-                seen.add(s[j])
-                curr_len += 1
-                max_len = max(max_len, curr_len)
-        return max_len
-
-
-S=Solution()
-S.lengthOfLongestSubstring("abcabcbb")      
-        
+# Last updated: 12/31/2026, 2:05:16 PM
+1class Solution:
+2    def lengthOfLongestSubstring(self, s: str) -> int:
+3        if s=="":
+4            return 0
+5        t=set()
+6        right=0
+7        left=0
+8        max_len=float('-inf')
+9        while right<len(s):
+10            if s[right] not in t:
+11                t.add(s[right])
+12                if len(t)>max_len:
+13                    max_len=len(t)
+14            else:
+15                while s[right] in t:
+16                    t.remove(s[left])
+17                    left=left+1
+18                t.add(s[right])
+19            right=right+1
+20        return max_len
