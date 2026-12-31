@@ -1,25 +1,22 @@
-# Last updated: 9/18/2026, 11:31:54 AM
-1class Solution(object):
-2    def lemonadeChange(self, bills):
-3        five=0
-4        ten=0
-5        for i in range(len(bills)):
-6            if bills[i]==5:
-7                five=five+1
-8            if bills[i]==10:
-9                ten=ten+1
-10                if five!=0:
-11                    five=five-1
-12                else:
-13                    return False
-14            if bills[i]==20:
-15                if five!=0 and ten!=0:
-16                    five=five-1
-17                    ten=ten-1
-18                elif five>=3:
-19                    five=five-3
-20                else:
-21                    return False
-22        return True
-23
-24        
+# Last updated: 12/31/2026, 9:48:22 PM
+1class Solution:
+2    def lemonadeChange(self, bills: list[int]) -> bool:
+3        x={5:0,10:0,20:0}
+4        for i in range(len(bills)):
+5            if bills[i]==5:
+6                x[5]=x[5]+1
+7            if bills[i]==10:
+8                if x[5]!=0:
+9                    x[5]=x[5]-1
+10                    x[10]=x[10]+1
+11                else:
+12                    return False
+13            if bills[i]==20:
+14                if x[5]!=0 and x[10]!=0:
+15                    x[5]=x[5]-1
+16                    x[10]=x[10]-1
+17                elif x[5]>=3:
+18                    x[5]=x[5]-3
+19                else:
+20                    return False
+21        return True
