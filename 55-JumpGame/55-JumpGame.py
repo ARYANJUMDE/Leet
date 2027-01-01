@@ -1,4 +1,4 @@
-# Last updated: 10/8/2026, 4:13:43 PM
+# Last updated: 1/1/2027, 4:21:10 PM
 1class Solution(object):
 2    def canJump(self, nums):
 3        # reach=0
