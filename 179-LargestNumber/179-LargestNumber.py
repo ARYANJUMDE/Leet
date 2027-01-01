@@ -1,16 +1,10 @@
-# Last updated: 12/27/2025, 6:57:52 PM
-class Solution(object):
-    def largestNumber(self, nums):
-        x=[]
-        for i in range(len(nums)):
-            x.append(str(nums[i]))
-        for j in range(len(x)):
-            for k in range(j+1,len(x)):
-                if(x[j]+x[k]<x[k]+x[j]):
-                    x[j],x[k]=x[k],x[j]
-        x=''.join(x)
-        if(int(x)==0):
-            return "0"
-        return(x)
-
-        
+# Last updated: 1/1/2027, 8:56:41 PM
+1class Solution:
+2    def largestNumber(self, nums: list[int]) -> str:
+3        x=[]
+4        for i in range(len(nums)):
+5            x.append(str(nums[i]))
+6        x=sorted(x,key=lambda a:a*10,reverse=True)
+7        if x[0]=="0":
+8            return "0"
+9        return ''.join(x)
